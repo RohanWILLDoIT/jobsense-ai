@@ -2,3 +2,7 @@ pandas
 psycopg2-binary
 python-dotenv
 sentence-transformers
+groq
+fastapi
+uvicorn
+python-telegram-bot>=21
