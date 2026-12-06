@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-07",
+  "queries_scored": 20,
+  "results": {
+    "keyword": {
+      "precision_at_3": 0.467,
+      "hit_at_3": 0.75
+    },
+    "semantic": {
+      "precision_at_3": 0.633,
+      "hit_at_3": 0.9
+    },
+    "hybrid": {
+      "precision_at_3": 0.65,
+      "hit_at_3": 0.95
+    }
+  }
+}

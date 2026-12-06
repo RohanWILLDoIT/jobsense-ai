@@ -14,17 +14,19 @@ import pandas as pd
 
 # Different Kaggle datasets name their columns differently. We look for any of these (case-insensitive).
 ALIASES = {
-    "title": ["title", "job_title", "job title", "position", "jobtitle", "role"],
+    "title": ["title", "job_title", "job title", "job name", "jobname", "position", "jobtitle"],
     "company": ["company", "company_name", "company name", "employer", "organization"],
     "location": ["location", "job_location", "job location", "city", "place"],
     "salary_text": ["salary", "salary_range", "salary range", "salary_text", "pay", "ctc"],
-    "description": ["description", "job_description", "job description", "jobdescription", "summary", "details"],
-    "url": ["url", "link", "job_url", "job_link", "apply_link"],
+    "description": ["description", "job_description", "job description", "jobdescription", "jd", "summary", "details"],
+    "skills": ["skills", "key_skills", "key skills", "skill"],
+    "experience": ["yoe", "experience", "years of experience", "exp"],
+    "url": ["url", "link", "job_url", "job_link", "apply_link", "website"],
 }
 
 
 def find_columns(df: pd.DataFrame) -> dict:
-    lower = {c.lower().strip(): c for c in df.columns}
+    lower = {c.lower().strip().rstrip(":").strip(): c for c in df.columns}  # "Industry:" -> "industry"
     mapping = {}
     for field, names in ALIASES.items():
         for n in names:
@@ -53,6 +55,11 @@ def build_rows(df: pd.DataFrame, mapping: dict) -> list[tuple]:
         title, description = get("title"), get("description")
         if not title or not description:
             continue  # a job without a title or description is useless for search
+        # Skills and experience make the text richer for semantic search.
+        if get("skills"):
+            description += f" Skills: {get('skills')}."
+        if get("experience"):
+            description += f" Experience: {get('experience')}."
         company, location = get("company"), get("location")
         ext = make_external_id(title, company, location)
         if ext in seen:
