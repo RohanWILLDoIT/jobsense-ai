@@ -51,3 +51,18 @@ def get_preferences(user_id: int) -> list[dict]:
     with cursor() as cur:
         cur.execute("SELECT kind, key, value FROM preferences WHERE user_id=%s ORDER BY id", (user_id,))
         return [{"kind": k, "key": key, "value": v} for k, key, v in cur.fetchall()]
+
+
+def save_feedback(user_id: int, job_id: int, rating: int) -> None:
+    """rating: 1 = thumbs up, -1 = thumbs down. A user has one rating per job (the latest wins)."""
+    with cursor() as cur:
+        cur.execute("DELETE FROM feedback WHERE user_id=%s AND job_id=%s", (user_id, job_id))
+        cur.execute(
+            "INSERT INTO feedback (user_id, job_id, rating) VALUES (%s, %s, %s)", (user_id, job_id, rating)
+        )
+
+
+def get_disliked_job_ids(user_id: int) -> set[int]:
+    with cursor() as cur:
+        cur.execute("SELECT job_id FROM feedback WHERE user_id=%s AND rating=-1", (user_id,))
+        return {r[0] for r in cur.fetchall()}
