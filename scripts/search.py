@@ -1,4 +1,4 @@
-"""Command-line semantic search.   python scripts/search.py "python backend job in Pune" """
+"""Command-line search.   python scripts/search.py "python backend job in Pune" [--mode keyword|semantic|hybrid]"""
 import argparse
 import os
 import sys
@@ -11,9 +11,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("query")
     ap.add_argument("--limit", type=int, default=5)
+    ap.add_argument("--mode", choices=["keyword", "semantic", "hybrid"], default=None)
     ap.add_argument("--min-score", type=float, default=None, help="override MIN_SCORE")
     args = ap.parse_args()
-    results = search_jobs(args.query, args.limit, args.min_score)
+    results = search_jobs(args.query, args.limit, args.min_score, args.mode)
     if not results:
         print("No close matches.")
         return 0
