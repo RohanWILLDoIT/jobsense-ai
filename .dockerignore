@@ -1,0 +1,8 @@
+.venv
+.git
+.env
+__pycache__
+*.pyc
+.DS_Store
+data/jobs.csv
+data/processed
